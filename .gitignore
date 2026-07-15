@@ -1,0 +1,8 @@
+.task
+bin
+frontend/dist
+frontend/node_modules
+build/
+data.db
+data.db-shm
+data.db-wal
