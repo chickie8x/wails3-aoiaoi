@@ -5,43 +5,43 @@
       <div class="grid grid-cols-3 gap-4">
         <div>
           <label for="machine" class="block text-xs font-bold text-gray-800">Machine</label>
-          <n-select id="machine" v-model:value="selectedMachine" :options="machines" />
+          <n-select id="machine" class="mt-1" v-model:value="selectedMachine" :options="machines" />
         </div>
         <div class="col-span-2">
-          <label for="model" class="block text-xs font-bold text-gray-800">Model Program</label>
-          <n-input id="model" v-model:value="model" type="text" placeholder="E.g 080000-060429-B-v0" />
+          <label for="model" class="block text-xs font-bold text-gray-800">Model</label>
+          <n-input id="model" class="mt-1" v-model:value="model" type="text" placeholder="E.g 080000-060429-B-v0" />
         </div>
       </div>
       <div class="grid grid-cols-3 gap-4">
         <div>
           <label for="input-mode" class="block text-xs font-bold text-gray-800">Input Mode</label>
-          <n-select id="input-mode" v-model:value="inputMode" :options="inputModeOptions" />
+          <n-select id="input-mode" class="mt-1" v-model:value="inputMode" :options="inputModeOptions" />
         </div>
         <div>
           <label for="side-ab" class="block text-xs font-bold text-gray-800">TOP/BOT</label>
-          <n-select id="side-ab" v-model:value="sideAB" :options="sideABOptions" />
+          <n-select id="side-ab" class="mt-1" v-model:value="sideAB" :options="sideABOptions" />
         </div>
         <div>
           <label for="lane" class="block text-xs font-bold text-gray-800">Lane</label>
-          <n-select id="lane" v-model:value="lane" :options="laneOptions" />
+          <n-select id="lane" class="mt-1" v-model:value="lane" :options="laneOptions" />
         </div>
       </div>
       <div>
         <label for="sn" class="block text-xs font-bold text-gray-800">Serial Number</label>
-        <n-input id="sn" type="text" v-model:value="SN" placeholder="E.g YJM262408014A00001, YJM262408014A00002"/>
+        <n-input id="sn" class="mt-1" type="text" v-model:value="SN" placeholder="E.g YJM262408014A00001, YJM262408014A00002"/>
       </div>
       <div class="grid grid-cols-3 gap-4">
         <div>
           <label for="lot-size" class="block text-xs font-bold text-gray-800">Lot Size</label>
-          <n-input-number min="1" id="lot-size" v-model:value="lotSize"/>
+          <n-input-number min="1" id="lot-size" class="mt-1" v-model:value="lotSize"/>
         </div>
         <div>
           <label for="pcs-per-board" class="block text-xs font-bold text-gray-800">PCs per Board</label>
-          <n-input-number min="1" id="pcs-per-board" v-model:value="pcsPerBoard"/>
+          <n-input-number min="1" id="pcs-per-board" class="mt-1" v-model:value="pcsPerBoard"/>
         </div>
         <div>
           <label for="line" class="block text-xs font-bold text-gray-800">Line</label>
-          <n-select id="line" v-model:value="line" :options="lines" />
+          <n-select id="line" class="mt-1" v-model:value="line" :options="lines" />
         </div>
       </div>
       <n-divider />
@@ -107,7 +107,7 @@ const generate = async () => {
 }
 
 const startWatcher = async () => {
-  const result = await Start()
+  const result = await Start('/home/nguyen/Desktop/src')
   console.log(result)
 }
 

@@ -29,6 +29,7 @@ func (w *Watcher) Start(target string) error {
 	if !existed {
 		return fmt.Errorf("folder %s does not exist", target)
 	}
+	fmt.Printf("folder exists %s\n", target)
 
 	return nil
 }

@@ -13,7 +13,7 @@ type JutzeV1Renderer struct {
 }
 
 func (j *JutzeV1Renderer) Render(template string, req model.GenerateRequestObject, boards [][]string) error {
-	lines, err := utils.TemplateTxtToArray(template, "\r\n")
+	lines, err := utils.TemplateTxtToArray(template, "\n")
 
 	if err != nil {
 		return err

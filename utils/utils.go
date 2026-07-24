@@ -94,6 +94,13 @@ func GetTemplate(name string) (string, error) {
 }
 
 func TemplateTxtToArray(template string, delimiter string) ([]string, error) {
+	// Normalize line endings to \n first
+	template = strings.ReplaceAll(template, "\r\n", "\n")
+	template = strings.ReplaceAll(template, "\r", "\n")
+
+	// Debug: log template info
+	fmt.Printf("TemplateTxtToArray - length: %d, delimiter: %q, first 100 chars: %q\n", len(template), delimiter, template[:min(100, len(template))])
+
 	lines := strings.Split(template, delimiter)
 	// remove empty lines
 	var result []string
@@ -109,8 +116,16 @@ func TemplateTxtToArray(template string, delimiter string) ([]string, error) {
 }
 
 func TemplateCsvToArray(template string) ([][]string, error) {
+	// Normalize line endings to \n first
+	template = strings.ReplaceAll(template, "\r\n", "\n")
+	template = strings.ReplaceAll(template, "\r", "\n")
+
+	// Debug: log template length and first 100 chars
+	fmt.Printf("Template length: %d, first 100 chars: %q\n", len(template), template[:min(100, len(template))])
+
 	reader := csv.NewReader(strings.NewReader(template))
 	records, err := reader.ReadAll()
+	fmt.Printf("Records: %v\n", records)
 	if err != nil {
 		return nil, err
 	}
